@@ -11,7 +11,7 @@ small{color:#666}
 </style>
 </head>
 <body>
-<a id="play" href="https://www.tiktok.com/d/2/ZS9PXv9JSfn8F-1Va7m/">動画を再生する</a>
+<a id="play" href="https://www.tiktok.com/d/2/ZS9511gxP9DgV-dNrin/">動画を再生する</a>
 <small>自動で再生しない場合は、上のボタンを押してください。</small>
 <script>
 (function() {
@@ -20,13 +20,13 @@ small{color:#666}
   var isAndroid = /Android/i.test(ua);
   var isIOS = /iPhone|iPad|iPod/i.test(ua);
 
-  var standardInvite = "https://www.tiktok.com/d/2/ZS9PXv9JSfn8F-1Va7m/";
-  var liteInvite = "https://lite.tiktok.com/t/ZS9P7XrJ6XNcu-Vfix9/";
+  var standardInvite = "https://www.tiktok.com/d/2/ZS9511gxP9DgV-dNrin/";
+  var liteInvite = "https://lite.tiktok.com/t/ZS9PKqnsqdftr-MXSHF/";
 
   if (isIOS && isThreads) {
     window.location.href = "barcelona://extbrowser/?url=" + encodeURIComponent(standardInvite);
   } else if (isAndroid) {
-    window.location.href = "intent://lite.tiktok.com/t/ZS9P7XrJ6XNcu-Vfix9/#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.ss.android.ugc.tiktok.lite;S.browser_fallback_url=https%3A%2F%2Flite.tiktok.com%2Ft%2FZS9fjgmqdqps7-9Fu02%2F;end";
+    window.location.href = "intent://lite.tiktok.com/t/ZS9PKqnsqdftr-MXSHF/#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.ss.android.ugc.tiktok.lite;S.browser_fallback_url=https%3A%2F%2Flite.tiktok.com%2Ft%2FZS9fjgmqdqps7-9Fu02%2F;end";
   } else {
     document.getElementById("play").href = standardInvite;
   }
