@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer-when-downgrade">
-<title>キャンペーンページへ移動</title>
+<title>TikTok Liteを開く</title>
 <style>
 body{font-family:system-ui,-apple-system,sans-serif;max-width:520px;margin:12vh auto;padding:24px;line-height:1.7;text-align:center}
 a{display:block;padding:16px;margin:18px 0;border-radius:12px;background:#111;color:#fff;text-decoration:none;font-weight:700}
@@ -12,14 +11,35 @@ small{color:#666}
 </style>
 </head>
 <body>
-<p>キャンペーンページへ移動します。</p>
-<a id="go" href="https://lite.tiktok.com/t/ZS9f8Kq3tdD4h-pm7CF/">移動しない場合はこちら</a>
-<small>自動で移動しない場合は、上のリンクをタップしてください。</small>
+<p>TikTok Liteを開いています…</p>
+<a href="https://lite.tiktok.com/t/ZS9f8Kq3tdD4h-pm7CF/">アプリが開かない場合はこちら</a>
+<small>アプリが開かない場合は、自動で動画再生ページに移動します。</small>
 <script>
-(function(){
-  var destination = "https://lite.tiktok.com/t/ZS9f8Kq3tdD4h-pm7CF/";
-  // X専用ページ：動画再生用LPやThreads向け分岐を挟まず、招待先へ直接遷移
-  window.location.replace(destination);
+(function() {
+  var invite = "https://lite.tiktok.com/t/ZS9f8Kq3tdD4h-pm7CF/";
+  var fallback = "./index.html";
+  var timer;
+  var leftPage = false;
+
+  function cancelFallback() {
+    leftPage = true;
+    if (timer) clearTimeout(timer);
+  }
+
+  window.addEventListener("pagehide", cancelFallback);
+  document.addEventListener("visibilitychange", function() {
+    if (document.visibilityState === "hidden") cancelFallback();
+  });
+
+  // アプリが起動してページがバックグラウンドにならなければ、動画LPへ移動
+  timer = setTimeout(function() {
+    if (!leftPage && document.visibilityState !== "hidden") {
+      window.location.replace(fallback);
+    }
+  }, 1800);
+
+  // iPhone / AndroidともTikTok Liteの招待URLを先に開く
+  window.location.href = invite;
 })();
 </script>
 </body>
