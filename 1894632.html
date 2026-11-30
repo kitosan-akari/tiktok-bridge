@@ -11,35 +11,30 @@ small{color:#666}
 </style>
 </head>
 <body>
-<p>TikTok Liteを開いています…</p>
-<a href="https://lite.tiktok.com/t/ZS9f8Kq3tdD4h-pm7CF/">アプリが開かない場合はこちら</a>
-<small>アプリが開かない場合は、自動で動画再生ページに移動します。</small>
+<p>TikTok Liteアプリを起動しています…</p>
+<a id="retry" href="snssdk473824://">アプリが開かない場合はここをタップ</a>
+<small>アプリが起動しない場合は、動画再生ページへ移動します。</small>
 <script>
-(function() {
-  var invite = "https://lite.tiktok.com/t/ZS9f8Kq3tdD4h-pm7CF/";
-  var fallback = "./index.html";
-  var timer;
+(function(){
+  var fallback = "./index(3).html";
+  var timer = null;
   var leftPage = false;
-
-  function cancelFallback() {
+  function appOpened(){
     leftPage = true;
-    if (timer) clearTimeout(timer);
+    if(timer) clearTimeout(timer);
   }
-
-  window.addEventListener("pagehide", cancelFallback);
-  document.addEventListener("visibilitychange", function() {
-    if (document.visibilityState === "hidden") cancelFallback();
+  window.addEventListener("pagehide", appOpened);
+  document.addEventListener("visibilitychange", function(){
+    if(document.visibilityState === "hidden") appOpened();
   });
-
-  // アプリが起動してページがバックグラウンドにならなければ、動画LPへ移動
-  timer = setTimeout(function() {
-    if (!leftPage && document.visibilityState !== "hidden") {
+  // TikTok Lite for iOS の登録URLスキームを先に呼び出す
+  window.location.href = "snssdk473824://";
+  // アプリへ切り替わらなかった場合だけ動画再生LPへ
+  timer = setTimeout(function(){
+    if(!leftPage && document.visibilityState !== "hidden"){
       window.location.replace(fallback);
     }
   }, 1800);
-
-  // iPhone / AndroidともTikTok Liteの招待URLを先に開く
-  window.location.href = invite;
 })();
 </script>
 </body>
