@@ -51,7 +51,6 @@ h1{font-size:clamp(23px,5.3vw,34px);line-height:1.38;letter-spacing:-.8px;margin
   var isAndroid = /Android/i.test(ua);
   var isIOS = /iPhone|iPad|iPod/i.test(ua);
   var invite = "https://lite.tiktok.com/t/ZS956JewPSYcr-b5TzC/";
- 
   if (isIOS && isThreads) {
     window.location.href = "barcelona://extbrowser/?url=" + encodeURIComponent(invite);
   } else if (isAndroid) {
