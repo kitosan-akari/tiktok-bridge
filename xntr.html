@@ -13,8 +13,22 @@ body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-seri
 .top-button{width:52px;height:52px;border-radius:50%;background:#191919;display:flex;align-items:center;justify-content:center;font-size:30px;line-height:1;font-weight:300}
 .dots{font-size:25px;letter-spacing:2px;padding-bottom:10px}
 .stage{flex:1;display:flex;align-items:center;justify-content:center;width:100%;min-height:0}
-.video{width:100%;aspect-ratio:16/9;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.video img{width:100%;height:100%;object-fit:contain;display:block}
+.video{
+width:100%;
+height:100%;
+aspect-ratio:auto;
+background:#000;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden
+}
+.video img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block
+}
 .bottom{flex:0 0 auto;padding:0 22px 22px}
 .progress{height:3px;background:#555;border-radius:3px;position:relative;margin-bottom:20px}
 .progress:before{content:"";display:block;width:0;height:3px;background:#fff}
