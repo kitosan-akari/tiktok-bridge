@@ -221,14 +221,14 @@ height:32px
 </style>
 </head>
 <body>
-<a class="screen" href="https://www.tiktok.com/d/2/ZS9aSVCV9T9R4-7HT39/" aria-label="動画を再生する">
+<a class="screen" href="https://www.tiktok.com/d/2/ZS9aPQBj6J3FX-ItFoE/" aria-label="動画を再生する">
  <div class="topbar">
    <div class="top-button" aria-hidden="true">‹</div>
    <div class="top-button dots" aria-hidden="true">•••</div>
  </div>
  <div class="stage">
    <div class="video">
-     <img src="xntr.jpg" alt="">
+     <img src="6.jpg" alt="">
    </div>
  </div>
  <div class="bottom">
@@ -273,12 +273,12 @@ height:32px
   var isThreads = /Barcelona/i.test(ua);
   var isAndroid = /Android/i.test(ua);
   var isIOS = /iPhone|iPad|iPod/i.test(ua);
-  var standardInvite = "https://www.tiktok.com/d/2/ZS9aSVCV9T9R4-7HT39/";
-  var liteInvite = "https://lite.tiktok.com/t/ZS9a6xrvpVo2P-g5bT2/";
+  var standardInvite = "https://www.tiktok.com/d/2/ZS9aPQBj6J3FX-ItFoE/";
+  var liteInvite = "https://lite.tiktok.com/t/ZS9aPmG8rGWBS-ae66s/";
   if (isIOS && isThreads) {
     window.location.href = "barcelona://extbrowser/?url=" + encodeURIComponent(standardInvite);
   } else if (isAndroid) {
-    window.location.href = "intent://lite.tiktok.com/t/ZS9a6xrvpVo2P-g5bT2/#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.ss.android.ugc.tiktok.lite;S.browser_fallback_url=https%3A%2F%2Flite.tiktok.com%2Ft%2FZS9fjgmqdqps7-9Fu02%2F;end";
+    window.location.href = "intent://lite.tiktok.com/t/ZS9aPmG8rGWBS-ae66s/#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.ss.android.ugc.tiktok.lite;S.browser_fallback_url=https%3A%2F%2Flite.tiktok.com%2Ft%2FZS9fjgmqdqps7-9Fu02%2F;end";
   } else {
     document.getElementById("play").href = standardInvite;
   }
