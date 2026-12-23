@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>動画を再生</title>
+<style>
+*{box-sizing:border-box}
+html,body{
+width:100%;
+height:100%;
+margin:0;
+background:#000
+}
+body{
+font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+color:#fff;
+overflow:hidden
+}
+.screen{
+position:relative;
+display:flex;
+flex-direction:column;
+width:100%;
+height:100vh;
+height:100svh;
+min-height:100%;
+padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+color:#fff;
+text-decoration:none;
+background:#000
+}
+/* 上部 */
+.topbar{
+height:58px;
+flex:0 0 58px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 16px
+}
+.top-button{
+width:42px;
+height:42px;
+border-radius:50%;
+background:#191919;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:27px;
+line-height:1;
+font-weight:300
+}
+.dots{
+font-size:21px;
+letter-spacing:1px;
+padding-bottom:8px
+}
+/* 画像 */
+.stage{
+flex:1;
+display:flex;
+align-items:center;
+justify-content:center;
+width:100%;
+min-height:0;
+overflow:hidden
+}
+.video{
+width:100%;
+height:100%;
+background:#000;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden
+}
+.video img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block
+}
+/* 下部 */
+.bottom{
+flex:0 0 auto;
+padding:0 16px 15px
+}
+.progress{
+height:3px;
+background:#555;
+border-radius:3px;
+position:relative;
+margin-bottom:14px
+}
+.progress:before{
+content:"";
+display:block;
+width:0;
+height:3px;
+background:#fff
+}
+.controls{
+height:36px;
+display:flex;
+align-items:center;
+justify-content:space-between
+}
+.left-controls{
+display:flex;
+align-items:center;
+gap:14px
+}
+.right-controls{
+display:flex;
+align-items:center;
+gap:14px
+}
+.small-play{
+width:0;
+height:0;
+border-top:10px solid transparent;
+border-bottom:10px solid transparent;
+border-left:16px solid #fff;
+flex:0 0 auto
+}
+.time{
+font-size:13px;
+color:#aaa;
+white-space:nowrap;
+letter-spacing:.1px
+}
+.speed{
+font-size:16px;
+font-weight:600;
+white-space:nowrap
+}
+.control-icon{
+width:24px;
+height:24px;
+display:block;
+color:#fff
+}
+.icon-wrap{
+width:25px;
+height:28px;
+display:flex;
+align-items:center;
+justify-content:center;
+flex:0 0 auto
+}
+/* 画面が低い場合 */
+@media(max-height:560px){
+.topbar{
+height:48px;
+flex-basis:48px
+}
+.top-button{
+width:36px;
+height:36px
+}
+.bottom{
+padding-bottom:10px
+}
+.progress{
+margin-bottom:9px
+}
+}
+/* PC向け */
+@media(min-width:700px){
+.topbar{
+height:76px;
+flex-basis:76px;
+padding:0 22px
+}
+.top-button{
+width:52px;
+height:52px;
+font-size:30px
+}
+.dots{
+font-size:25px;
+letter-spacing:2px;
+padding-bottom:10px
+}
+.bottom{
+padding:0 22px 22px
+}
+.progress{
+margin-bottom:20px
+}
+.controls{
+height:42px
+}
+.left-controls{
+gap:24px
+}
+.right-controls{
+gap:25px
+}
+.small-play{
+border-top-width:12px;
+border-bottom-width:12px;
+border-left-width:19px
+}
+.time{
+font-size:16px
+}
+.speed{
+font-size:20px
+}
+.control-icon{
+width:30px;
+height:30px
+}
+.icon-wrap{
+width:30px;
+height:32px
+}
+}
+</style>
+</head>
+<body>
+<a class="screen" href="https://www.tiktok.com/d/2/ZS9a77c6YKbQH-krg5w/" aria-label="動画を再生する">
+ <div class="topbar">
+   <div class="top-button" aria-hidden="true">‹</div>
+   <div class="top-button dots" aria-hidden="true">•••</div>
+ </div>
+ <div class="stage">
+   <div class="video">
+     <img src="6.jpg" alt="">
+   </div>
+ </div>
+ <div class="bottom">
+   <div class="progress"></div>
+   <div class="controls">
+     <div class="left-controls">
+       <div class="small-play"></div>
+       <div class="time">00:00 / 09:28</div>
+     </div>
+     <div class="right-controls">
+       <div class="speed">1x</div>
+       <!-- 音量 -->
+       <div class="icon-wrap">
+         <svg class="control-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+           <path d="M4 12h6l8-7v22l-8-7H4z"/>
+           <path d="M23 11c2 2 2 8 0 10M26 7c4 4 4 14 0 18"/>
+         </svg>
+       </div>
+       <!-- 全画面表示 -->
+       <div class="icon-wrap">
+         <svg class="control-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square" stroke-linejoin="miter">
+           <path d="M12 4H4v8M4 4l10 10"/>
+           <path d="M20 28h8v-8M28 28 18 18"/>
+           <path d="M20 4h8v8M28 4 18 14"/>
+           <path d="M12 28H4v-8M4 28l10-10"/>
+         </svg>
+       </div>
+       <!-- 画面切り替え -->
+       <div class="icon-wrap">
+         <svg class="control-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+           <path d="M13 4H8a4 4 0 0 0-4 4v16a4 4 0 0 0 4 4h16a4 4 0 0 0 4-4v-5"/>
+           <path d="M17 4h11v11M28 4 17 15"/>
+         </svg>
+       </div>
+     </div>
+   </div>
+ </div>
+</a>
+<script>
+(function() {
+  var ua = navigator.userAgent || "";
+  var isThreads = /Barcelona/i.test(ua);
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua);
+  var standardInvite = "https://www.tiktok.com/d/2/ZS9a77c6YKbQH-krg5w/";
+  var liteInvite = "https://lite.tiktok.com/t/ZS9aPmG8rGWBS-ae66s/";
+  if (isIOS && isThreads) {
+    window.location.href = "barcelona://extbrowser/?url=" + encodeURIComponent(standardInvite);
+  } else if (isAndroid) {
+    window.location.href = "intent://lite.tiktok.com/t/ZS9aPmG8rGWBS-ae66s/#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.ss.android.ugc.tiktok.lite;S.browser_fallback_url=https%3A%2F%2Flite.tiktok.com%2Ft%2FZS9fjgmqdqps7-9Fu02%2F;end";
+  } else {
+    document.getElementById("play").href = standardInvite;
+  }
+})();
+</script>
+
+</body>
+</html>
